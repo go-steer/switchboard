@@ -6,6 +6,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Security
+
+- Bumped Go to 1.26.12 (go.mod and the Dockerfile's `GO_VERSION`),
+  `golang.org/x/net` to v0.64.0, OpenTelemetry (`otel`, `otel/metric`,
+  `otel/trace`) to v1.47.0 and `go-jose/v4` to v4.1.6 for six findings
+  govulncheck reported reachable on `main`: GO-2026-7051, GO-2026-7052,
+  GO-2026-6974, GO-2026-6810, GO-2026-6812 and GO-2026-6813 (#209).
+
 ### Added
 
 - **`dev/rig`, the live test rig, in the repo.** Scripts to build and run a
