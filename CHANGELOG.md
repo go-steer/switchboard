@@ -6,6 +6,22 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [v0.11.1] — 2026-12-22
+
+A security and activity-card release. Builds move to Go 1.26.12 with updated
+`golang.org/x/net` (v0.64.0), OpenTelemetry (v1.47.0), and `go-jose/v4`
+(v4.1.6) to clear six `govulncheck` findings reachable on `main`. On both
+Slack and Google Chat, tool and subagent activity in `status` and `stream`
+modes now coalesces into a single kept card per turn — a `task_card` on Slack
+and a `cardsV2` card on Google Chat — eliminating per-tool message spam,
+Google Chat's 1-write/sec quota trips, and `"Message deleted by its author"`
+tombstones on failed agent thread starts.
+
+Upgrading requires no config, flag, or Slack/Google Chat scope changes. Both
+platforms latch back to plain text automatically if a card payload is rejected
+(or under `--googlechat-cards off`), and existing session, approval, and
+outbound-ingress behaviour carries over unchanged.
+
 ### Security
 
 - Bumped Go to 1.26.12 (go.mod and the Dockerfile's `GO_VERSION`),
